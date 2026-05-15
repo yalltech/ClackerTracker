@@ -1,0 +1,9 @@
+Local.xcconfig
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcworkspace/xcuserdata/
+.DS_Store
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM

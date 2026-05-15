@@ -1,0 +1,68 @@
+name: ClackerTracker
+options:
+  bundleIdPrefix: com.yalltech
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+configFiles:
+  Debug: Local.xcconfig
+  Release: Local.xcconfig
+
+settings:
+  base:
+    PRODUCT_BUNDLE_IDENTIFIER: com.yalltech.ClackerTracker
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: "NO"
+    CODE_SIGN_STYLE: Automatic
+    INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+    INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: >
+      UIInterfaceOrientationPortrait
+      UIInterfaceOrientationLandscapeLeft
+      UIInterfaceOrientationLandscapeRight
+    INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: >
+      UIInterfaceOrientationPortrait
+
+targets:
+  ClackerTracker:
+    type: application
+    platform: iOS
+    sources:
+      - ClackerTracker/Sources
+      - ClackerTracker/Resources
+    info:
+      path: ClackerTracker/Info.plist
+      properties:
+        CFBundleDisplayName: ClackerTracker
+        CFBundleName: ClackerTracker
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        NSCameraUsageDescription: "ClackerTracker uses the camera to photograph your collection."
+        NSPhotoLibraryAddUsageDescription: "ClackerTracker saves photos to your photo library."
+        NSPhotoLibraryUsageDescription: "ClackerTracker reads photos you choose to attach to your items."
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        "UISupportedInterfaceOrientations~ipad":
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+  ClackerTrackerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: ClackerTrackerTests
+    dependencies:
+      - target: ClackerTracker
